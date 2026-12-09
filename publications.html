@@ -31,14 +31,17 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261209" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261209a" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2224%22 font-size=%2226%22>🌊</text></svg>">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261209b" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -47,9 +50,9 @@
       </a>
       <div class="header-right">
         <nav class="nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link nav-home" href="/">Home</a>
           <a class="nav-link" href="research.html">Research</a>
-          <a class="nav-link active" href="publications.html">Publications</a>
+          <a class="nav-link active" href="publications.html" aria-current="page">Publications</a>
           <a class="nav-link" href="/#cv">CV</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -60,17 +63,131 @@
     </div>
   </header>
 
-  <div class="container hero">
-    <p class="hero-eyebrow">Bibliography</p>
-    <h1 class="hero-title">Publications</h1>
-    <p class="hero-sub">Journal articles and preprints, most recent first.</p>
-  </div>
+  <main id="main">
+    <div class="container hero">
+      <h1 class="hero-title">Publications</h1>
+      <p class="hero-sub">Journal articles and preprints, most recent first.</p>
+    </div>
 
-  <main>
     <section class="section" style="border-bottom:none; padding-top:0;">
-      <div class="container" id="pub-year-groups">
-        <!-- auto-filled from assets/js/data.js (PUBLICATIONS), grouped by year, by render.js -->
+      <div class="container" data-render="all-pubs" data-prerendered><div class="pub-year-group reveal">
+        <h2 class="pub-year-head">2026</h2>
+        <div class="pub-list"><div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/ghost-imaging.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2026 &middot; Light: Science & Applications</div>
+        <h3 class="pub-title"><a href="https://www.nature.com/articles/s41377-026-02417-z" target="_blank" rel="noopener">Hyperspectral dual-comb compressive ghost imaging with deep learning reconstruction</a></h3>
+        <p class="pub-authors">M.-G. Suh<sup>&dagger;</sup><sup>*</sup>, D. Dang<sup>&dagger;</sup>, M. Gao<sup>&dagger;</sup>, Y. Jin, <b>D.-C. Shin</b>, A. Gupta, B. J. Park, C. Uzundal, B. Hu, W. J. M. Kort-Kamp, H. W. H. Lee<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author &middot; &dagger; co-first author</p>
+        <div class="pub-links"><a href="https://www.nature.com/articles/s41377-026-02417-z" target="_blank" rel="noopener">Paper</a><a href="https://doi.org/10.1038/s41377-026-02417-z" target="_blank" rel="noopener">DOI</a></div>
       </div>
+    </div>
+<div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/battery.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2026 &middot; Nature Communications</div>
+        <h3 class="pub-title"><a href="https://www.nature.com/articles/s41467-026-74193-8" target="_blank" rel="noopener">Nanometre-precision terahertz interferometry for battery electrode metrology</a></h3>
+        <p class="pub-authors">G. Kang, J. Kim, M.-R. Kim, Y. Lee, <b>D.-C. Shin</b>, J. Jeon, H. Kim, D. H. Kim, J. Lee, S. Park, Y.-J. Kim<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://www.nature.com/articles/s41467-026-74193-8" target="_blank" rel="noopener">Paper</a><a href="https://doi.org/10.1038/s41467-026-74193-8" target="_blank" rel="noopener">DOI</a></div>
+      </div>
+    </div>
+<div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/comb-to-comb.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2026 &middot; Optics & Laser Technology</div>
+        <h3 class="pub-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0030399226008777" target="_blank" rel="noopener">Compact, robust all-fiber platform for 1-Hz-linewidth synchronization of optical frequency combs using single comb line extraction</a></h3>
+        <p class="pub-authors"><b>D.-C. Shin</b><sup>&dagger;</sup>, J. Yang<sup>&dagger;</sup>, D. I. Lee, G. Kang, S.-W. Kim<sup>*</sup>, Y.-J. Kim<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author &middot; &dagger; co-first author</p>
+        <div class="pub-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0030399226008777" target="_blank" rel="noopener">Paper</a><a href="https://doi.org/10.1016/j.optlastec.2026.115526" target="_blank" rel="noopener">DOI</a></div>
+      </div>
+    </div>
+<div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/quantum-comb.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2026 &middot; arXiv preprint</div>
+        <h3 class="pub-title"><a href="https://arxiv.org/abs/2605.16702" target="_blank" rel="noopener">Continuum-field quantum optics of frequency comb metrology</a></h3>
+        <p class="pub-authors"><b>D.-C. Shin</b><sup>*</sup>, E. Ng, M.-G. Suh, V. Sudhir</p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://arxiv.org/abs/2605.16702" target="_blank" rel="noopener">arXiv</a><a href="https://doi.org/10.48550/ARXIV.2605.16702" target="_blank" rel="noopener">DOI</a></div>
+      </div>
+    </div></div>
+      </div>
+<div class="pub-year-group reveal">
+        <h2 class="pub-year-head">2025</h2>
+        <div class="pub-list"><div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/laser2025.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2025 &middot; Optica</div>
+        <h3 class="pub-title"><a href="https://doi.org/10.1364/OPTICA.548098" target="_blank" rel="noopener">Active laser cooling of a centimeter-scale torsional oscillator</a></h3>
+        <p class="pub-authors"><b>D.-C. Shin</b><sup>*</sup>, T. M. Hayward, D. Fife, R. Menon, V. Sudhir<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://doi.org/10.1364/OPTICA.548098" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </div></div>
+      </div>
+<div class="pub-year-group reveal">
+        <h2 class="pub-year-head">2024</h2>
+        <div class="pub-list"><div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/temp.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2024 &middot; Review of Scientific Instruments</div>
+        <h3 class="pub-title"><a href="https://doi.org/10.1063/5.0213133" target="_blank" rel="noopener">Temperature stabilization of a lab space at 10 mK-level over a day</a></h3>
+        <p class="pub-authors">D. Fife<sup>*</sup>, <b>D.-C. Shin</b>, V. Sudhir<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://doi.org/10.1063/5.0213133" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </div>
+<div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/photonix2024.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2024 &middot; PhotoniX</div>
+        <h3 class="pub-title"><a href="https://photonix.springeropen.com/articles/10.1186/s43074-024-00140-9" target="_blank" rel="noopener">Real-time monitoring of fast gas dynamics with a single-molecule resolution by frequency-comb-referenced plasmonic phase spectroscopy</a></h3>
+        <p class="pub-authors">D.-A. Nguyen<sup>&dagger;</sup>, D. H. Kim<sup>&dagger;</sup>, G. H. Lee, S. Kim, <b>D.-C. Shin</b>, J. Park, H.-J. Choi, S.-W. Kim, S. Kim<sup>*</sup>, Y.-J. Kim<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author &middot; &dagger; co-first author</p>
+        <div class="pub-links"><a href="https://photonix.springeropen.com/articles/10.1186/s43074-024-00140-9" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </div></div>
+      </div>
+<div class="pub-year-group reveal">
+        <h2 class="pub-year-head">2023</h2>
+        <div class="pub-list"><div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/ncomm2023.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2023 &middot; Nature Communications</div>
+        <h3 class="pub-title"><a href="https://doi.org/10.1038/s41467-023-36507-y" target="_blank" rel="noopener">Photonic comb-rooted synthesis of ultra-stable terahertz frequencies</a></h3>
+        <p class="pub-authors"><b>D.-C. Shin</b>, B. S. Kim, H. Jang, Y.-J. Kim<sup>*</sup>, S.-W. Kim<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://doi.org/10.1038/s41467-023-36507-y" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </div></div>
+      </div>
+<div class="pub-year-group reveal">
+        <h2 class="pub-year-head">2022</h2>
+        <div class="pub-list"><div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/lsa2022.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2022 &middot; Light: Science & Applications</div>
+        <h3 class="pub-title"><a href="https://doi.org/10.1038/s41377-022-00940-3" target="_blank" rel="noopener">Frequency comb-to-comb stabilization over a 1.3-km free-space atmospheric optical link</a></h3>
+        <p class="pub-authors">J. Yang, D. I. Lee, <b>D.-C. Shin</b>, J. Lee, B. S. Kim, H. J. Kang, Y.-J. Kim<sup>*</sup>, S.-W. Kim<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://doi.org/10.1038/s41377-022-00940-3" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </div></div>
+      </div>
+<div class="pub-year-group reveal">
+        <h2 class="pub-year-head">2019</h2>
+        <div class="pub-list"><div class="pub-card">
+      <div class="pub-thumb"><img src="assets/img/publication_preview/sab2019.webp" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">2019 &middot; Sensors and Actuators B: Chemical</div>
+        <h3 class="pub-title"><a href="https://doi.org/10.1016/j.snb.2019.127164" target="_blank" rel="noopener">Centrifuge-based step emulsification device for simple and fast generation of monodisperse picoliter droplets</a></h3>
+        <p class="pub-authors"><b>D.-C. Shin</b>, Y. Morimoto, J. Sawayama, S. Miura, S. Takeuchi<sup>*</sup></p>
+        <p class="pub-legend">* corresponding author</p>
+        <div class="pub-links"><a href="https://doi.org/10.1016/j.snb.2019.127164" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </div></div>
+      </div></div>
     </section>
   </main>
 
@@ -91,8 +208,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261012a"></script>
-  <script src="assets/js/render.js?v=20261012a"></script>
-  <script src="assets/js/site.js?v=20261012a"></script>
+  <script src="assets/js/data.js?v=20261209b"></script>
+  <script src="assets/js/render.js?v=20261209b"></script>
+  <script src="assets/js/site.js?v=20261209b"></script>
 </body>
 </html>

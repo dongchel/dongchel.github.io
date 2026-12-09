@@ -31,12 +31,14 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261209" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261209a" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2224%22 font-size=%2226%22>🌊</text></svg>">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261209b" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
   <!-- research-page styles (built on the site's tokens in site.css) -->
   <style>
@@ -56,11 +58,10 @@
     .paper-list b{color:var(--ink)}
     .paper-list a{color:var(--accent);font-weight:500}
     .paper-list a:hover{text-decoration:underline}
-    @media(max-width:440px){.header-right{gap:8px}.nav{gap:9px}.nav-link{font-size:12px}.brand-name{font-size:14px}.theme-toggle{width:30px;height:30px}}
-    @media(max-width:370px){.nav{gap:7px}.brand-name{font-size:13px}.header-right{gap:6px}}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -69,8 +70,8 @@
       </a>
       <div class="header-right">
         <nav class="nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link active" href="research.html">Research</a>
+          <a class="nav-link nav-home" href="/">Home</a>
+          <a class="nav-link active" href="research.html" aria-current="page">Research</a>
           <a class="nav-link" href="publications.html">Publications</a>
           <a class="nav-link" href="/#cv">CV</a>
         </nav>
@@ -82,10 +83,9 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="container">
-        <p class="hero-eyebrow">Research</p>
         <h1 class="hero-title">Quantum &amp; Precision Metrology</h1>
         <p class="hero-sub">I work across theory and experiment. Starting from first principles, I find what fundamentally limits a system, then build what it takes to reach that limit: the optics, mechanics, and electronics, and the control and instrumentation that tie them together.</p>
         <ul class="topic-nav" aria-label="Research topics">
@@ -104,10 +104,8 @@
         </figure>
         <p class="topic-lede">Whether gravity obeys quantum mechanics remains an open question, and testing it requires an object massive enough to gravitate yet prepared in a quantum state. I work toward this goal by cooling a centimeter-scale torsional oscillator toward its quantum ground state with quantum-limited optical measurement and feedback. Moreover, such a system probes quantum mechanics at unprecedented mass scales and senses forces and displacements at the limit set by quantum noise.</p>
         <p class="paper-head">Related publications</p>
-        <ul class="paper-list">
-            <li><b>D.-C. Shin</b>, T. M. Hayward, D. Fife, R. Menon, V. Sudhir, <span class="t">&ldquo;Active laser cooling of a centimeter-scale torsional oscillator,&rdquo;</span> <a href="https://doi.org/10.1364/OPTICA.548098" target="_blank" rel="noopener">Optica</a> (2025)</li>
-            <li>D. Fife, <b>D.-C. Shin</b>, V. Sudhir, <span class="t">&ldquo;Temperature stabilization of a lab space at 10&nbsp;mK-level over a day,&rdquo;</span> <a href="https://doi.org/10.1063/5.0213133" target="_blank" rel="noopener">Rev. Sci. Instrum.</a> (2024)</li>
-        </ul>
+        <ul class="paper-list" data-render="topic:macroscopic-quantum" data-prerendered><li><b>D.-C. Shin</b>, T. M. Hayward, D. Fife, R. Menon, V. Sudhir, <span class="t">&ldquo;Active laser cooling of a centimeter-scale torsional oscillator,&rdquo;</span> <a href="https://doi.org/10.1364/OPTICA.548098" target="_blank" rel="noopener">Optica</a> (2025)</li>
+<li>D. Fife, <b>D.-C. Shin</b>, V. Sudhir, <span class="t">&ldquo;Temperature stabilization of a lab space at 10 mK-level over a day,&rdquo;</span> <a href="https://doi.org/10.1063/5.0213133" target="_blank" rel="noopener">Rev. Sci. Instrum.</a> (2024)</li></ul>
       </div>
     </section>
 
@@ -119,9 +117,7 @@
         </figure>
         <p class="topic-lede">Real optical measurements use light spread across many frequencies and spatial modes, so their quantum noise must be understood within multimode quantum optics. I develop first-principles theory that predicts the fundamental limits of practical measurement schemes and shows how to surpass them. In this picture, engineered multimode quantum states of light, such as squeezed and entangled light, become new metrological resources.</p>
         <p class="paper-head">Related publications</p>
-        <ul class="paper-list">
-            <li><b>D.-C. Shin</b>, E. Ng, M.-G. Suh, V. Sudhir, <span class="t">&ldquo;Continuum-field quantum optics of frequency comb metrology,&rdquo;</span> <a href="https://arxiv.org/abs/2605.16702" target="_blank" rel="noopener">arXiv</a> (2026)</li>
-        </ul>
+        <ul class="paper-list" data-render="topic:quantum-metrology-theory" data-prerendered><li><b>D.-C. Shin</b>, E. Ng, M.-G. Suh, V. Sudhir, <span class="t">&ldquo;Continuum-field quantum optics of frequency comb metrology,&rdquo;</span> <a href="https://arxiv.org/abs/2605.16702" target="_blank" rel="noopener">arXiv</a> (2026)</li></ul>
       </div>
     </section>
 
@@ -133,14 +129,12 @@
         </figure>
         <p class="topic-lede">An optical frequency comb links optical frequencies to the microwave and terahertz domains, so the stability of the best optical references can be carried into other frequency bands and instruments. I use combs to synthesize ultra-stable terahertz signals, to synchronize independent combs at the hertz level, and to build precision measurements on them.</p>
         <p class="paper-head">Related publications</p>
-        <ul class="paper-list">
-            <li><b>D.-C. Shin</b>, J. Yang, D. I. Lee, G. Kang, S.-W. Kim, Y.-J. Kim, <span class="t">&ldquo;Compact, robust all-fiber platform for 1-Hz-linewidth synchronization of optical frequency combs using single comb line extraction,&rdquo;</span> <a href="https://doi.org/10.1016/j.optlastec.2026.115526" target="_blank" rel="noopener">Optics &amp; Laser Technology</a> (2026)</li>
-            <li>G. Kang, J. Kim, M.-R. Kim, Y. Lee, <b>D.-C. Shin</b>, J. Jeon, H. Kim, D. H. Kim, J. Lee, S. Park, Y.-J. Kim, <span class="t">&ldquo;Nanometre-precision terahertz interferometry for battery electrode metrology,&rdquo;</span> <a href="https://doi.org/10.1038/s41467-026-74193-8" target="_blank" rel="noopener">Nature Communications</a> (2026)</li>
-            <li>M.-G. Suh, D. Dang, M. Gao, Y. Jin, <b>D.-C. Shin</b>, A. Gupta, B. J. Park, C. Uzundal, B. Hu, W. J. M. Kort-Kamp, H. W. H. Lee, <span class="t">&ldquo;Hyperspectral dual-comb compressive ghost imaging with deep learning reconstruction,&rdquo;</span> <a href="https://doi.org/10.1038/s41377-026-02417-z" target="_blank" rel="noopener">Light: Science &amp; Applications</a> (2026)</li>
-            <li>D.-A. Nguyen, D. H. Kim, G. H. Lee, S. Kim, <b>D.-C. Shin</b>, J. Park, H.-J. Choi, S.-W. Kim, S. Kim, Y.-J. Kim, <span class="t">&ldquo;Real-time monitoring of fast gas dynamics with a single-molecule resolution by frequency-comb-referenced plasmonic phase spectroscopy,&rdquo;</span> <a href="https://photonix.springeropen.com/articles/10.1186/s43074-024-00140-9" target="_blank" rel="noopener">PhotoniX</a> (2024)</li>
-            <li><b>D.-C. Shin</b>, B. S. Kim, H. Jang, Y.-J. Kim, S.-W. Kim, <span class="t">&ldquo;Photonic comb-rooted synthesis of ultra-stable terahertz frequencies,&rdquo;</span> <a href="https://doi.org/10.1038/s41467-023-36507-y" target="_blank" rel="noopener">Nature Communications</a> (2023)</li>
-            <li>J. Yang, D. I. Lee, <b>D.-C. Shin</b>, J. Lee, B. S. Kim, H. J. Kang, Y.-J. Kim, S.-W. Kim, <span class="t">&ldquo;Frequency comb-to-comb stabilization over a 1.3-km free-space atmospheric optical link,&rdquo;</span> <a href="https://doi.org/10.1038/s41377-022-00940-3" target="_blank" rel="noopener">Light: Science &amp; Applications</a> (2022)</li>
-        </ul>
+        <ul class="paper-list" data-render="topic:frequency-comb" data-prerendered><li>M.-G. Suh, D. Dang, M. Gao, Y. Jin, <b>D.-C. Shin</b>, A. Gupta, B. J. Park, C. Uzundal, B. Hu, W. J. M. Kort-Kamp, H. W. H. Lee, <span class="t">&ldquo;Hyperspectral dual-comb compressive ghost imaging with deep learning reconstruction,&rdquo;</span> <a href="https://doi.org/10.1038/s41377-026-02417-z" target="_blank" rel="noopener">Light: Science & Applications</a> (2026)</li>
+<li>G. Kang, J. Kim, M.-R. Kim, Y. Lee, <b>D.-C. Shin</b>, J. Jeon, H. Kim, D. H. Kim, J. Lee, S. Park, Y.-J. Kim, <span class="t">&ldquo;Nanometre-precision terahertz interferometry for battery electrode metrology,&rdquo;</span> <a href="https://doi.org/10.1038/s41467-026-74193-8" target="_blank" rel="noopener">Nature Communications</a> (2026)</li>
+<li><b>D.-C. Shin</b>, J. Yang, D. I. Lee, G. Kang, S.-W. Kim, Y.-J. Kim, <span class="t">&ldquo;Compact, robust all-fiber platform for 1-Hz-linewidth synchronization of optical frequency combs using single comb line extraction,&rdquo;</span> <a href="https://doi.org/10.1016/j.optlastec.2026.115526" target="_blank" rel="noopener">Optics & Laser Technology</a> (2026)</li>
+<li>D.-A. Nguyen, D. H. Kim, G. H. Lee, S. Kim, <b>D.-C. Shin</b>, J. Park, H.-J. Choi, S.-W. Kim, S. Kim, Y.-J. Kim, <span class="t">&ldquo;Real-time monitoring of fast gas dynamics with a single-molecule resolution by frequency-comb-referenced plasmonic phase spectroscopy,&rdquo;</span> <a href="https://photonix.springeropen.com/articles/10.1186/s43074-024-00140-9" target="_blank" rel="noopener">PhotoniX</a> (2024)</li>
+<li><b>D.-C. Shin</b>, B. S. Kim, H. Jang, Y.-J. Kim, S.-W. Kim, <span class="t">&ldquo;Photonic comb-rooted synthesis of ultra-stable terahertz frequencies,&rdquo;</span> <a href="https://doi.org/10.1038/s41467-023-36507-y" target="_blank" rel="noopener">Nature Communications</a> (2023)</li>
+<li>J. Yang, D. I. Lee, <b>D.-C. Shin</b>, J. Lee, B. S. Kim, H. J. Kang, Y.-J. Kim, S.-W. Kim, <span class="t">&ldquo;Frequency comb-to-comb stabilization over a 1.3-km free-space atmospheric optical link,&rdquo;</span> <a href="https://doi.org/10.1038/s41377-022-00940-3" target="_blank" rel="noopener">Light: Science & Applications</a> (2022)</li></ul>
       </div>
     </section>
 
@@ -163,6 +157,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261012a"></script>
+  <script src="assets/js/data.js?v=20261209b"></script>
+  <script src="assets/js/render.js?v=20261209b"></script>
+  <script src="assets/js/site.js?v=20261209b"></script>
 </body>
 </html>

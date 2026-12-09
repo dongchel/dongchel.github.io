@@ -1,127 +1,151 @@
-// render.js — turns data.js into DOM. No build step: edit data.js, refresh.
+// render.js — turns data.js into HTML.
+//
+// The same functions run in two places:
+//   * in the browser, so you can edit data.js and just refresh (no build step);
+//   * at deploy time (scripts/build.js), which writes the HTML straight into the
+//     pages so search engines and visitors without JavaScript see the content too.
+// Elements to fill are marked with data-render="…" in the HTML.
 
-function mdInline(str) {
-  // very small markdown subset: **bold**, _italic_, [text](url), ^*^ / ^dagger^ superscript
-  return str
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-    .replace(/_([^_]+)_/g, "<em>$1</em>")
-    .replace(/\^dagger\^/g, "<sup>&dagger;</sup>")
-    .replace(/\^([^^]+)\^/g, "<sup>$1</sup>");
-}
+const Render = (() => {
+  function mdInline(str) {
+    // very small markdown subset: **bold**, _italic_, [text](url), ^*^ / ^dagger^ superscript
+    return str
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+      .replace(/_([^_]+)_/g, "<em>$1</em>")
+      .replace(/\^dagger\^/g, "<sup>&dagger;</sup>")
+      .replace(/\^([^^]+)\^/g, "<sup>$1</sup>");
+  }
 
-// does an authors string use a ^*^ or ^dagger^ marker?
-function authorsUseMarkers(authors) {
-  return /\^(\*|dagger)\^/.test(authors);
-}
+  // "2026-05-15" -> "2026.05.15"; a month-only date "2026-05" -> "2026.05"
+  function fmtDate(iso) {
+    return iso.split("-").join(".");
+  }
 
-function fmtDate(iso) {
-  const [y, m, d] = iso.split("-");
-  return `${y}.${m}.${d}`;
-}
+  const NEWS_VISIBLE = 5; // items shown before "Show all"
 
-const NEWS_VISIBLE = 5; // items shown before "Show all"
+  function sortedNews(news) {
+    return [...news].sort((a, b) => (a.date < b.date ? 1 : -1));
+  }
 
-function newsItem(item) {
-  const el = document.createElement("li");
-  el.className = "news-item";
-  el.innerHTML = `
-    <span class="news-date">${fmtDate(item.date)}</span>
-    <span class="news-tag">${item.tag}</span>
-    <p class="news-body">${mdInline(item.body)}</p>
-  `;
-  return el;
-}
+  // newest year first; within a year, the order in data.js
+  function sortedPubs(pubs) {
+    return [...pubs].sort((a, b) => b.year - a.year);
+  }
 
-function pubCard(pub) {
-  const el = document.createElement("div");
-  el.className = "pub-card";
-  const primaryUrl = (pub.links && pub.links[0] && pub.links[0].url) || "#";
-  const linksHtml = (pub.links || [])
-    .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
-    .join("");
-  const legend = authorsUseMarkers(pub.authors)
-    ? `<p class="pub-legend">${pub.authors.includes("^*^") ? "* corresponding author" : ""}${pub.authors.includes("^*^") && pub.authors.includes("^dagger^") ? " &middot; " : ""}${pub.authors.includes("^dagger^") ? "&dagger; co-first author" : ""}</p>`
-    : "";
-  el.innerHTML = `
-    <div class="pub-thumb"><img src="${pub.preview}" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
-    <div>
-      <div class="pub-year">${pub.year} &middot; ${pub.venue}</div>
-      <h3 class="pub-title"><a href="${primaryUrl}" target="_blank" rel="noopener">${mdInline(pub.title)}</a></h3>
-      <p class="pub-authors">${mdInline(pub.authors)}</p>
-      ${legend}
-      <div class="pub-links">${linksHtml}</div>
-    </div>
-  `;
-  return el;
-}
+  function newsItem(item, hidden) {
+    return `<li class="news-item"${hidden ? " hidden" : ""}>
+      <span class="news-date">${fmtDate(item.date)}</span>
+      <span class="news-tag">${item.tag}</span>
+      <p class="news-body">${mdInline(item.body)}</p>
+    </li>`;
+  }
 
-function sortedNews() {
-  return [...NEWS].sort((a, b) => (a.date < b.date ? 1 : -1));
-}
+  function news(items) {
+    const list = sortedNews(items);
+    const lis = list.map((item, i) => newsItem(item, i >= NEWS_VISIBLE)).join("\n");
+    const more = list.length > NEWS_VISIBLE
+      ? `<button type="button" class="news-more" aria-expanded="false" data-count="${list.length}">Show all ${list.length} updates ↓</button>`
+      : "";
+    return `<ul class="news-list">${lis}</ul>${more}`;
+  }
 
-function sortedPubs() {
-  return [...PUBLICATIONS].sort((a, b) => b.year - a.year);
-}
+  function legend(authors) {
+    const star = authors.includes("^*^");
+    const dag = authors.includes("^dagger^");
+    if (!star && !dag) return "";
+    const parts = [];
+    if (star) parts.push("* corresponding author");
+    if (dag) parts.push("&dagger; co-first author");
+    return `<p class="pub-legend">${parts.join(" &middot; ")}</p>`;
+  }
 
-document.addEventListener("DOMContentLoaded", () => {
-  // ---- homepage: news list (first NEWS_VISIBLE, rest behind "Show all") ----
-  const list = document.getElementById("news-list");
-  if (list) {
-    const items = sortedNews().map(newsItem);
-    items.forEach((el, i) => {
-      if (i >= NEWS_VISIBLE) el.hidden = true;
-      list.appendChild(el);
+  function pubCard(pub) {
+    const primaryUrl = (pub.links && pub.links[0] && pub.links[0].url) || "#";
+    const linksHtml = (pub.links || [])
+      .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
+      .join("");
+    return `<div class="pub-card">
+      <div class="pub-thumb"><img src="${pub.preview}" alt="" width="240" height="176" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="pub-year">${pub.year} &middot; ${pub.venue}</div>
+        <h3 class="pub-title"><a href="${primaryUrl}" target="_blank" rel="noopener">${mdInline(pub.title)}</a></h3>
+        <p class="pub-authors">${mdInline(pub.authors)}</p>
+        ${legend(pub.authors)}
+        <div class="pub-links">${linksHtml}</div>
+      </div>
+    </div>`;
+  }
+
+  function selectedPubs(pubs) {
+    return sortedPubs(pubs).filter((p) => p.selected).map(pubCard).join("\n");
+  }
+
+  function allPubs(pubs) {
+    const byYear = {};
+    sortedPubs(pubs).forEach((p) => (byYear[p.year] = byYear[p.year] || []).push(p));
+    return Object.keys(byYear)
+      .sort((a, b) => b - a)
+      .map((year) => `<div class="pub-year-group reveal">
+        <h2 class="pub-year-head">${year}</h2>
+        <div class="pub-list">${byYear[year].map(pubCard).join("\n")}</div>
+      </div>`)
+      .join("\n");
+  }
+
+  // research.html: compact one-line citations for one topic
+  function topicPapers(pubs, topic) {
+    return sortedPubs(pubs)
+      .filter((p) => (p.topics || []).includes(topic))
+      .map((p) => {
+        const authors = mdInline(p.authors.replace(/\^(\*|dagger)\^/g, ""));
+        const links = p.links || [];
+        // arXiv page for preprints, otherwise the DOI link, otherwise the first link
+        const pick = links.find((l) => l.label === "arXiv") || links.find((l) => l.label === "DOI") || links[0];
+        const url = (pick || { url: "#" }).url;
+        const venue = p.venueShort || p.venue;
+        return `<li>${authors}, <span class="t">&ldquo;${mdInline(p.title)},&rdquo;</span> <a href="${url}" target="_blank" rel="noopener">${venue}</a> (${p.year})</li>`;
+      })
+      .join("\n");
+  }
+
+  // what goes inside an element marked data-render="<key>"
+  function forKey(key, data) {
+    if (key === "news") return news(data.NEWS);
+    if (key === "selected-pubs") return selectedPubs(data.PUBLICATIONS);
+    if (key === "all-pubs") return allPubs(data.PUBLICATIONS);
+    if (key.startsWith("topic:")) return topicPapers(data.PUBLICATIONS, key.slice(6));
+    return null;
+  }
+
+  return { forKey };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = Render; // used by scripts/build.js
+} else {
+  document.addEventListener("DOMContentLoaded", () => {
+    const data = { NEWS, PUBLICATIONS };
+    // fill anything the deploy step didn't already fill
+    document.querySelectorAll("[data-render]:not([data-prerendered])").forEach((el) => {
+      const html = Render.forKey(el.dataset.render, data);
+      if (html !== null) el.innerHTML = html;
     });
-    if (items.length > NEWS_VISIBLE) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "news-more";
-      btn.setAttribute("aria-expanded", "false");
-      const label = () => `Show all ${items.length} updates ↓`;
-      btn.textContent = label();
+
+    // homepage news: "Show all" toggles the older items
+    const btn = document.querySelector(".news-more");
+    if (btn) {
+      const items = [...btn.parentElement.querySelectorAll(".news-item")].slice(5);
+      const label = `Show all ${btn.dataset.count} updates ↓`;
       btn.addEventListener("click", () => {
         const open = btn.getAttribute("aria-expanded") !== "true";
-        items.forEach((el, i) => { if (i >= NEWS_VISIBLE) el.hidden = !open; });
+        items.forEach((el) => { el.hidden = !open; });
         btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? "Show fewer ↑" : label();
+        btn.textContent = open ? "Show fewer ↑" : label;
       });
-      list.after(btn);
     }
-  }
 
-  // ---- homepage: selected publications (every selected:true, newest first) ----
-  const selectedWrap = document.getElementById("selected-pub-list");
-  if (selectedWrap) {
-    sortedPubs()
-      .filter((p) => p.selected)
-      .forEach((p) => selectedWrap.appendChild(pubCard(p)));
-  }
-
-  // ---- publications.html: full list grouped by year ----
-  const fullWrap = document.getElementById("pub-year-groups");
-  if (fullWrap) {
-    const byYear = {};
-    sortedPubs().forEach((p) => {
-      (byYear[p.year] = byYear[p.year] || []).push(p);
-    });
-    Object.keys(byYear)
-      .sort((a, b) => b - a)
-      .forEach((year) => {
-        const group = document.createElement("div");
-        group.className = "pub-year-group reveal";
-        const head = document.createElement("h2");
-        head.className = "pub-year-head";
-        head.textContent = year;
-        group.appendChild(head);
-        const list = document.createElement("div");
-        list.className = "pub-list";
-              byYear[year].forEach((p) => list.appendChild(pubCard(p)));
-        group.appendChild(list);
-        fullWrap.appendChild(group);
-      });
-  }
-
-  // let site.js's reveal-on-scroll pick up anything just inserted
-  document.dispatchEvent(new Event("content-rendered"));
-});
+    // let site.js's reveal-on-scroll pick up anything just inserted
+    document.dispatchEvent(new Event("content-rendered"));
+  });
+}
