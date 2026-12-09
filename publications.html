@@ -31,14 +31,17 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261209" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261209a" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2224%22 font-size=%2226%22>🌊</text></svg>">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261209b" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -47,9 +50,9 @@
       </a>
       <div class="header-right">
         <nav class="nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link nav-home" href="/">Home</a>
           <a class="nav-link" href="research.html">Research</a>
-          <a class="nav-link active" href="publications.html">Publications</a>
+          <a class="nav-link active" href="publications.html" aria-current="page">Publications</a>
           <a class="nav-link" href="/#cv">CV</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -60,16 +63,15 @@
     </div>
   </header>
 
-  <div class="container hero">
-    <p class="hero-eyebrow">Bibliography</p>
-    <h1 class="hero-title">Publications</h1>
-    <p class="hero-sub">Journal articles and preprints, most recent first.</p>
-  </div>
+  <main id="main">
+    <div class="container hero">
+      <h1 class="hero-title">Publications</h1>
+      <p class="hero-sub">Journal articles and preprints, most recent first.</p>
+    </div>
 
-  <main>
     <section class="section" style="border-bottom:none; padding-top:0;">
-      <div class="container" id="pub-year-groups">
-        <!-- auto-filled from assets/js/data.js (PUBLICATIONS), grouped by year, by render.js -->
+      <div class="container" data-render="all-pubs">
+        <!-- filled from assets/js/data.js (PUBLICATIONS), grouped by year -->
       </div>
     </section>
   </main>
@@ -91,8 +93,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261012a"></script>
-  <script src="assets/js/render.js?v=20261012a"></script>
-  <script src="assets/js/site.js?v=20261012a"></script>
+  <script src="assets/js/data.js?v=20261209b"></script>
+  <script src="assets/js/render.js?v=20261209b"></script>
+  <script src="assets/js/site.js?v=20261209b"></script>
 </body>
 </html>

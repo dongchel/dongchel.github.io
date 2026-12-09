@@ -58,14 +58,17 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/roboto-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261209" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261209a" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2224%22 font-size=%2226%22>🌊</text></svg>">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261209b" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -74,7 +77,7 @@
       </a>
       <div class="header-right">
         <nav class="nav" aria-label="Primary">
-          <a class="nav-link active" href="/">Home</a>
+          <a class="nav-link nav-home active" href="/" aria-current="page">Home</a>
           <a class="nav-link" href="research.html">Research</a>
           <a class="nav-link" href="publications.html">Publications</a>
           <a class="nav-link" href="#cv">CV</a>
@@ -87,7 +90,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <section class="intro">
       <div class="container intro-grid">
@@ -131,9 +134,9 @@
           <h2 class="section-title">About</h2>
         </div>
         <div class="about-text reveal">
-          <p>I am a fifth-year PhD candidate at MIT, working in the <a href="https://precision.mit.edu/" target="_blank" rel="noopener">Quantum &amp; Precision Measurements Group</a> with <a href="https://scholar.google.com/citations?user=j4NKNWQAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Prof. Vivishek Sudhir</a>. My research is in quantum and precision metrology: <mark>I am interested in what limits measurement sensitivity, and in building experiments that reach those limits and surpass them.</mark></p>
+          <p>I am a PhD candidate in Mechanical Engineering at MIT, working in the <a href="https://precision.mit.edu/" target="_blank" rel="noopener">Quantum &amp; Precision Measurements Group</a> with <a href="https://scholar.google.com/citations?user=j4NKNWQAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Prof. Vivishek Sudhir</a>. My research is in quantum and precision metrology: I am interested in what limits measurement sensitivity, and in building experiments that reach those limits and surpass them.</p>
           <p>I try to work on problems that are both important and genuinely hard. My PhD project is a step toward an experimental test of whether gravity is quantum, which requires measuring and controlling a macroscopic mechanical oscillator in the quantum regime. Most of my work is experimental, but I take up theory when an experiment calls for it, as in my collaboration with <a href="https://ntt-research.com/phi-lab/" target="_blank" rel="noopener">NTT Research PHI Lab</a>.</p>
-          <p>Before MIT, I spent four years at KAIST as a research associate (while fulfilling military service) with <a href="https://scholar.google.com/citations?user=wHt0GtQAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Prof. Seung-Woo Kim</a> and <a href="https://scholar.google.com/citations?user=DqkYhz4AAAAJ&amp;hl=en_" target="_blank" rel="noopener">Prof. Young-Jin Kim</a>, building frequency-comb-based time/frequency standards. I received my B.Eng. from Tokyo Institute of Technology and my M.S. from the University of Tokyo.</p>
+          <p>Before MIT, I spent four years at KAIST as a research associate (while fulfilling military service) with <a href="https://scholar.google.com/citations?user=wHt0GtQAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Prof. Seung-Woo Kim</a> and <a href="https://scholar.google.com/citations?user=DqkYhz4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Young-Jin Kim</a>, building frequency-comb-based time/frequency standards. I received my B.Eng. from Tokyo Institute of Technology and my M.S. from the University of Tokyo.</p>
         </div>
       </div>
     </section>
@@ -144,9 +147,9 @@
           <h2 class="section-title">News</h2>
         </div>
         <div class="reveal">
-          <ul class="news-list" id="news-list">
-            <!-- auto-filled from assets/js/data.js (NEWS) by render.js -->
-          </ul>
+          <div data-render="news">
+            <!-- filled from assets/js/data.js (NEWS) -->
+          </div>
         </div>
       </div>
     </section>
@@ -157,8 +160,8 @@
           <h2 class="section-title">Selected Publications</h2>
           <a class="kicker-link" href="publications.html">All publications &rarr;</a>
         </div>
-        <div class="pub-list reveal" id="selected-pub-list">
-          <!-- auto-filled from assets/js/data.js (PUBLICATIONS with selected:true) by render.js -->
+        <div class="pub-list reveal" data-render="selected-pubs">
+          <!-- filled from assets/js/data.js (PUBLICATIONS with selected:true) -->
         </div>
       </div>
     </section>
@@ -236,8 +239,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261012a"></script>
-  <script src="assets/js/render.js?v=20261012a"></script>
-  <script src="assets/js/site.js?v=20261012a"></script>
+  <script src="assets/js/data.js?v=20261209b"></script>
+  <script src="assets/js/render.js?v=20261209b"></script>
+  <script src="assets/js/site.js?v=20261209b"></script>
 </body>
 </html>
