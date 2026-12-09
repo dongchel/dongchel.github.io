@@ -15,7 +15,6 @@
   --accent-hover: #001f73;
   --on-accent: #ffffff;
   --accent-soft: rgba(0,40,150,0.10);
-  --hl: rgba(0,40,150,0.10);
   --shadow: rgba(20,22,28,.28);
   --thumb-bg: #ffffff;
   --radius: 14px;
@@ -41,7 +40,6 @@
     --accent-hover: #adc0ff;
     --on-accent: #0e1015;
     --accent-soft: rgba(143,168,255,0.15);
-    --hl: rgba(143,168,255,0.2);
     --shadow: rgba(0,0,0,.6);
   }
 }
@@ -59,7 +57,6 @@
   --accent-hover: #adc0ff;
   --on-accent: #0e1015;
   --accent-soft: rgba(143,168,255,0.15);
-  --hl: rgba(143,168,255,0.2);
   --shadow: rgba(0,0,0,.6);
 }
 
@@ -79,6 +76,17 @@ a{ color:inherit; text-decoration:none; }
 .container{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
 .icon{ width:16px; height:16px; flex:none; }
 
+/* keyboard focus: one consistent ring everywhere (mouse clicks don't show it) */
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.btn:focus-visible, .theme-toggle:focus-visible, .socials a:focus-visible{ border-radius:999px; }
+.skip-link{
+  position:absolute; left:16px; top:-60px; z-index:100;
+  background:var(--accent); color:var(--on-accent);
+  padding:10px 16px; border-radius:999px; font-size:14px; font-weight:500;
+  transition:top .15s ease;
+}
+.skip-link:focus{ top:12px; }
+
 /* ---------- header ---------- */
 .site-header{
   position:sticky; top:0; z-index:50;
@@ -91,7 +99,7 @@ a{ color:inherit; text-decoration:none; }
   display:flex; align-items:center; justify-content:space-between;
   height:64px; gap:16px;
 }
-.brand{ display:flex; align-items:center; transition:opacity .25s ease, transform .25s ease; }
+.brand{ display:flex; align-items:center; padding:10px 0; transition:opacity .25s ease, transform .25s ease; }
 /* homepage: header name hides while the big intro name is on screen (set by site.js) */
 .site-header.brand-hidden .brand{ opacity:0; transform:translateY(4px); pointer-events:none; }
 .brand-name{ font-family:var(--display); font-weight:700; font-size:19px; letter-spacing:-0.02em; white-space:nowrap; }
@@ -99,10 +107,11 @@ a{ color:inherit; text-decoration:none; }
 .nav{ display:flex; gap:26px; }
 .nav-link{
   position:relative; font-size:14.5px; font-weight:500; color:var(--muted);
-  padding:6px 0;
+  padding:12px 0; /* 44px-tall tap target */
+  min-width:24px; text-align:center;
 }
 .nav-link::after{
-  content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+  content:""; position:absolute; left:0; right:0; bottom:6px; height:2px;
   background:var(--accent);
   transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
 }
@@ -168,11 +177,6 @@ a{ color:inherit; text-decoration:none; }
 .hero-eyebrow{
   font-size:13px; letter-spacing:.08em; text-transform:uppercase;
   color:var(--muted); margin:0 0 18px;
-  display:inline-flex; align-items:center; gap:8px;
-}
-.hero-eyebrow::before{
-  content:""; width:6px; height:6px; border-radius:50%;
-  background:var(--accent);
 }
 .hero-title{
   font-family:var(--display); font-weight:600;
@@ -203,17 +207,13 @@ a{ color:inherit; text-decoration:none; }
   font-family:var(--display); font-size:26px; font-weight:600; margin:0;
   letter-spacing:-0.02em;
 }
-.kicker-link{ font-size:13.5px; color:var(--accent); font-weight:600; white-space:nowrap; }
+.kicker-link{ display:inline-block; padding:4px 0; font-size:13.5px; color:var(--accent); font-weight:600; white-space:nowrap; }
 .kicker-link:hover{ text-decoration:underline; }
 
 .about-text{ max-width:none; }
 .about-text p{ margin:0 0 16px; }
 .about-text a{ color:var(--accent); border-bottom:1px solid var(--accent-soft); }
 .about-text a:hover{ border-bottom-color:var(--accent); }
-.about-text mark{
-  background:linear-gradient(transparent 55%, var(--hl) 55%);
-  color:inherit; font-weight:600; padding:0 1px;
-}
 
 /* ---------- news list ---------- */
 .news-list{ list-style:none; margin:0; padding:0; }
@@ -233,7 +233,7 @@ a{ color:inherit; text-decoration:none; }
 .news-body a{ color:var(--accent); }
 .news-body a:hover{ text-decoration:underline; }
 .news-more{
-  margin-top:18px; background:none; border:none; padding:0; cursor:pointer;
+  margin-top:14px; background:none; border:none; padding:4px 0; cursor:pointer;
   font:inherit; font-size:13.5px; font-weight:600; color:var(--accent);
 }
 .news-more:hover{ text-decoration:underline; }
@@ -259,8 +259,9 @@ a{ color:inherit; text-decoration:none; }
 .pub-authors b{ color:var(--ink); }
 .pub-authors sup{ font-size:.85em; }
 .pub-legend{ font-size:11.5px; color:var(--faint); margin:0 0 4px; }
-.pub-links{ margin-top:8px; display:flex; gap:14px; }
-.pub-links a{ font-size:13px; font-weight:600; color:var(--accent); }
+.pub-links{ margin-top:4px; display:flex; gap:6px; }
+.pub-links a{ font-size:13px; font-weight:600; color:var(--accent); padding:4px 4px; margin-left:-4px; min-width:24px; }
+.pub-links a + a{ margin-left:4px; }
 .pub-links a:hover{ text-decoration:underline; }
 
 .pub-year-group{ margin-bottom:40px; }
@@ -335,11 +336,25 @@ a{ color:inherit; text-decoration:none; }
 @media (max-width: 400px){
   .container{ padding:0 16px; }
   .brand-name{ font-size:15.5px; }
-  .header-right{ gap:10px; }
-  .nav{ gap:11px; }
-  .nav-link{ font-size:13.5px; }
 }
 
-/* four nav items (Home, Research, Publications, CV) must fit on phones */
-@media(max-width:440px){.header-right{gap:8px}.nav{gap:9px}.nav-link{font-size:12px}.brand-name{font-size:14px}.theme-toggle{width:30px;height:30px}}
-@media(max-width:370px){.nav{gap:7px}.brand-name{font-size:13px}.header-right{gap:6px}}
+/* phones: the name in the header already links home, so "Home" is dropped
+   to keep the other links readable (not shrunk to 12px) */
+@media (max-width: 480px){
+  .nav-home{ display:none; }
+  .header-right{ gap:10px; }
+  .nav{ gap:14px; }
+  .nav-link{ font-size:14px; }
+  .brand-name{ font-size:15.5px; }
+}
+@media (max-width: 360px){
+  .header-right{ gap:8px; }
+  .nav{ gap:10px; }
+  .nav-link{ font-size:13px; }
+  .brand-name{ font-size:14px; letter-spacing:-0.03em; }
+  .theme-toggle{ width:32px; height:32px; }
+}
+/* very narrow phones (320px): no room for the theme button; the system setting still applies */
+@media (max-width: 340px){
+  .theme-toggle{ display:none; }
+}
