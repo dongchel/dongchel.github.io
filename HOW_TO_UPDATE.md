@@ -62,11 +62,11 @@ Copy an entry inside the `PUBLICATIONS` array:
 
 ## Everything else
 
-- Header block (name, title, research tags, CV/Scholar/email/LinkedIn buttons),
-  About text, and the CV section (education, experience, awards, talks) are
-  plain HTML in `index.html`.
-- New CV PDF: put it in `assets/pdf/`, update the filename in `index.html`
-  (it appears twice: the "CV (PDF)" button and "Download full CV"), and delete
+- Header block (name, title, research tags, CV/Scholar/email/LinkedIn buttons)
+  and the About text are plain HTML in `index.html`.
+- New CV PDF: put it in `assets/pdf/`, update the filename everywhere
+  it appears (the "CV (PDF)" button in `index.html` and the "CV" menu link in
+  `index.html`, `research.html` and `publications.html`), and delete
   the old PDF. Only the PDF that `index.html` links to is published.
 - After editing `site.css` or any `.js` file, bump the `?v=...` string on the
   `<link>`/`<script>` tags in every page (`index.html`, `research.html`,
