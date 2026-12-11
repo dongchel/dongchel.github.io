@@ -22,12 +22,11 @@
   <meta property="og:image" content="https://dongchel.github.io/assets/img/research/banner-frequency-comb@2x.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- runs before paint: saved theme choice + opt-in scroll animation -->
+  <!-- runs before paint: saved theme choice -->
   <script>
     (function () {
       var d = document.documentElement;
       try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") d.dataset.theme = t; } catch (e) {}
-      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim");
     })();
   </script>
 
@@ -35,7 +34,7 @@
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261209" />
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261209b" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261209c" />
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -97,7 +96,7 @@
     </section>
 
     <section class="section" id="macroscopic-quantum">
-      <div class="container reveal">
+      <div class="container">
         <h2 class="section-title">Macroscopic Quantum Mechanics</h2>
         <figure class="topic-banner">
           <img src="assets/img/research/banner-macroscopic-quantum.svg?v=20261012b" width="1333" height="318" alt="A feedback loop (oscillator, measurement, filter, actuation) beside the oscillator's energy ladder, with thermal occupation collapsing toward the ground level as it cools" loading="lazy">
@@ -110,7 +109,7 @@
     </section>
 
     <section class="section" id="quantum-metrology-theory">
-      <div class="container reveal">
+      <div class="container">
         <h2 class="section-title">Theoretical Tools for Quantum Metrology</h2>
         <figure class="topic-banner">
           <img src="assets/img/research/banner-quantum-metrology-theory.svg?v=20261012b" width="1215" height="327" alt="A phase-squeezed state in phase space, and two photons at the sidebands of a laser joined by an infinity-shaped loop to show their entanglement" loading="lazy">
@@ -122,7 +121,7 @@
     </section>
 
     <section class="section" id="frequency-comb">
-      <div class="container reveal">
+      <div class="container">
         <h2 class="section-title">Frequency Comb Metrology</h2>
         <figure class="topic-banner">
           <img src="assets/img/research/banner-frequency-comb.svg?v=20261012b" width="1293" height="470" alt="An optical pulse train in time and its Fourier transform, a frequency comb whose lines sit at n times the repetition rate plus the carrier-envelope offset" loading="lazy">
@@ -157,8 +156,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261209b"></script>
-  <script src="assets/js/render.js?v=20261209b"></script>
-  <script src="assets/js/site.js?v=20261209b"></script>
+  <script src="assets/js/data.js?v=20261209c"></script>
+  <script src="assets/js/render.js?v=20261209c"></script>
+  <script src="assets/js/site.js?v=20261209c"></script>
 </body>
 </html>
