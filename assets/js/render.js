@@ -86,7 +86,7 @@ const Render = (() => {
     sortedPubs(pubs).forEach((p) => (byYear[p.year] = byYear[p.year] || []).push(p));
     return Object.keys(byYear)
       .sort((a, b) => b - a)
-      .map((year) => `<div class="pub-year-group reveal">
+      .map((year) => `<div class="pub-year-group">
         <h2 class="pub-year-head">${year}</h2>
         <div class="pub-list">${byYear[year].map(pubCard).join("\n")}</div>
       </div>`)
@@ -144,8 +144,5 @@ if (typeof module !== "undefined" && module.exports) {
         btn.textContent = open ? "Show fewer ↑" : label;
       });
     }
-
-    // let site.js's reveal-on-scroll pick up anything just inserted
-    document.dispatchEvent(new Event("content-rendered"));
   });
 }

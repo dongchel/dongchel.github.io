@@ -25,28 +25,4 @@ document.addEventListener("DOMContentLoaded", () => {
       header.classList.toggle("brand-hidden", e.isIntersecting);
     }, { rootMargin: "-64px 0px 0px 0px" }).observe(introName);
   }
-
-  // scroll-reveal (only when the head script enabled .anim;
-  // armReveals is re-run after data.js content is inserted)
-  const animate = document.documentElement.classList.contains("anim");
-  const io = animate
-    ? new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0, rootMargin: "0px 0px -8% 0px" })
-    : null;
-
-  function armReveals() {
-    document.querySelectorAll(".reveal:not([data-observed])").forEach((el) => {
-      el.dataset.observed = "1";
-      if (io) io.observe(el); else el.classList.add("is-in");
-    });
-  }
-
-  armReveals();
-  document.addEventListener("content-rendered", armReveals);
 });
