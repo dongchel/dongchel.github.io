@@ -73,6 +73,10 @@ Copy an entry inside the `PUBLICATIONS` array:
 `publications.html`, `404.html`) so browsers
   fetch the new version instead of a cached one.
 - Dark mode follows the visitor's system setting; the moon/sun button overrides it.
+- The three figures on `research.html` are drawn right in the page as inline SVG
+  (no image files). Their labels are real text in the site font, so a typo can be
+  fixed by editing the text in `research.html`. Colors come from the `.fig` styles
+  at the top of that page, which is why they follow dark mode on their own.
 - Google Analytics: each page's `<head>` carries the GA4 tag with Measurement
   ID `G-4MK4HQ86RH` (Analytics → property "Github Website" → Admin → Data
   streams → "Github"). Any new HTML page needs the same snippet — copy it from
